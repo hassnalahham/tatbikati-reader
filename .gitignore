@@ -11,3 +11,4 @@ tests/e2e/out-screens
 # updater signing keys must never be committed
 *.key
 *.key.pub
+docs
