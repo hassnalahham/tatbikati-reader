@@ -1,0 +1,54 @@
+# Builds the signed Windows installer and publishes a GitHub Release when a version tag is pushed.
+# The release includes latest.json, which installed copies of Tatbikati Reader check for updates.
+#
+# One-time setup: repo Settings › Secrets and variables › Actions › New repository secret
+#   TAURI_SIGNING_PRIVATE_KEY = contents of %USERPROFILE%\.tauri\tatbikati-reader.key
+#
+# To release:  bump "version" in package.json, commit, then
+#   git tag v0.2.0 && git push origin main --tags
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - run: npm ci
+
+      - run: npm test
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+        with:
+          tagName: v__VERSION__
+          releaseName: Tatbikati Reader v__VERSION__
+          releaseBody: |
+            See the assets below to download and install this version.
+            Existing installations update automatically.
+          releaseDraft: false
+          prerelease: false
+          args: --bundles nsis
+          includeUpdaterJson: true

@@ -1,0 +1,13 @@
+node_modules
+dist
+public/pdfjs
+src-tauri/target
+src-tauri/gen
+*.log
+.DS_Store
+tests/e2e/out
+tests/e2e/out-forms
+tests/e2e/out-screens
+# updater signing keys must never be committed
+*.key
+*.key.pub

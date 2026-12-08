@@ -1,0 +1,92 @@
+/* Design tokens — DESIGN.md §3 (Tatbikati brand palette). Dark is the default theme. */
+:root {
+  --brand-gradient: linear-gradient(90deg, #7c0092 0%, #9000a8 45%, #c714ae 100%);
+  --brand-gradient-text: linear-gradient(90deg, #8a0aa0 0%, #d615b0 100%);
+  --brand-gradient-diag: linear-gradient(135deg, #7c0092 0%, #c714ae 100%);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 150ms;
+  --font-ui: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* DEFAULT theme — matches tatbikati.ca */
+:root,
+[data-theme='dark'] {
+  --bg: #0f0d11;
+  --bg-subtle: #1a121f;
+  --bg-muted: #261a2c;
+  --bg-sunken: #151219;
+  --viewer-bg: #0b0a0d;
+  --border: #302b32;
+  --border-strong: #463a4d;
+  --text: #fafafc;
+  --text-muted: #9e95aa;
+  --text-subtle: #6e657a;
+
+  --accent: #b21ab0;
+  --accent-hover: #c714ae;
+  --accent-soft: #3a1340;
+  --accent-text: #ffffff;
+  --accent-link: #d296e4;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #f43f5e;
+  --danger-soft: #4a1626;
+
+  --selection: #c714ae;
+  --text-hover-edit: #f59e0b;
+  --snap-guide: #22d3ee;
+  --search-hit: rgba(250, 204, 21, 0.45);
+  --search-current: rgba(249, 115, 22, 0.6);
+
+  --page-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 6px 24px rgba(0, 0, 0, 0.5);
+  --popover-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --glow: 0 0 24px rgba(199, 20, 174, 0.35);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #ffffff;
+  --bg-subtle: #f8f5fa;
+  --bg-muted: #f0e8f4;
+  --bg-sunken: #f3eef6;
+  --viewer-bg: #e9e4ec;
+  --border: #e3dae8;
+  --border-strong: #cdbfd5;
+  --text: #1a1220;
+  --text-muted: #5e5468;
+  --text-subtle: #8b8195;
+
+  --accent: #9000a8;
+  --accent-hover: #7c0092;
+  --accent-soft: #f5e1fa;
+  --accent-text: #ffffff;
+  --accent-link: #8a0aa0;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --danger-soft: #fde2e2;
+
+  --selection: #9000a8;
+  --text-hover-edit: #f59e0b;
+  --snap-guide: #0891b2;
+  --search-hit: rgba(250, 204, 21, 0.45);
+  --search-current: rgba(249, 115, 22, 0.55);
+
+  --page-shadow: 0 1px 3px rgba(26, 18, 32, 0.12), 0 4px 14px rgba(26, 18, 32, 0.08);
+  --popover-shadow: 0 8px 24px rgba(26, 18, 32, 0.16);
+  --glow: 0 0 18px rgba(144, 0, 168, 0.2);
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+  }
+}

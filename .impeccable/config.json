@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "createdAt": "2026-12-08T13:03:28.631Z",
+        "reason": "assistant decided: .form-layer .field mimics PDF AcroForm text, whose default appearance font is Helvetica (PDF standard font); not a UI brand choice"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/styles/index.css"
+        ],
+        "createdAt": "2026-12-08T14:13:18.778Z",
+        "reason": "user's spec: docs/DESIGN.md §3.1 'How the brand is applied' mandates gradient text for big titles (empty state), used once"
+      }
+    ]
+  }
+}
