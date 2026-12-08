@@ -12,3 +12,4 @@ tests/e2e/out-screens
 *.key
 *.key.pub
 docs
+CLAUDE.md
