@@ -1214,3 +1214,98 @@ input[type='radio'] {
     transform: rotate(360deg);
   }
 }
+
+/* ---------- Phones / narrow windows (Android build) ---------- */
+@media (max-width: 760px) {
+  .app {
+    grid-template-rows: 40px 52px minmax(0, 1fr) 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .statusbar {
+    display: none;
+  }
+  .tabstrip {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabstrip .brand span {
+    display: none;
+  }
+  .tab {
+    max-width: 160px;
+  }
+  .tab .close .x {
+    display: block;
+  }
+  .tab .close .dot {
+    display: none;
+  }
+  /* the toolbar scrolls sideways instead of clipping tools */
+  .toolbar {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    padding: 0 4px;
+  }
+  .toolbar .spacer {
+    flex: 0 0 8px;
+  }
+  .tool-btn {
+    height: 40px;
+    min-width: 40px;
+    justify-content: center;
+  }
+  .icon-btn {
+    min-width: 36px;
+    min-height: 36px;
+  }
+  /* sidebar floats over the page instead of squeezing it */
+  .sidebar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    max-width: 80vw;
+    box-shadow: var(--popover-shadow);
+  }
+  .sidebar .resizer {
+    display: none;
+  }
+  /* tool options become a bottom sheet */
+  .props {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 45%;
+    z-index: 20;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 14px 14px 0 0;
+    box-shadow: var(--popover-shadow);
+    animation: sheet-up var(--dur) var(--ease);
+  }
+  .dialog {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+  }
+  .dialog.sm,
+  .dialog.md,
+  .dialog.lg {
+    width: calc(100vw - 24px);
+  }
+  .dialog footer {
+    flex-wrap: wrap;
+  }
+  .empty h1 {
+    font-size: 26px;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}

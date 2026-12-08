@@ -11,10 +11,9 @@ use std::{
     path::{Path, PathBuf},
     sync::Mutex,
 };
-use tauri::{
-    ipc::{InvokeBody, Request, Response},
-    Emitter, Manager,
-};
+#[cfg(desktop)]
+use tauri::{Emitter, Manager};
+use tauri::ipc::{InvokeBody, Request, Response};
 
 struct LaunchFiles(Mutex<Vec<String>>);
 
@@ -183,8 +182,11 @@ fn open_default_apps_settings() -> Result<(), String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
-        // must be registered first
+    let builder = tauri::Builder::default();
+
+    // Desktop-only plugins. single-instance must be registered first.
+    #[cfg(desktop)]
+    let builder = builder
         .plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
             let files = pdf_args(argv);
             if !files.is_empty() {
@@ -196,10 +198,14 @@ pub fn run() {
             }
         }))
         .plugin(tauri_plugin_window_state::Builder::default().build())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init());
+
+    builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_store::Builder::new().build())
-        .plugin(tauri_plugin_updater::Builder::new().build())
-        .plugin(tauri_plugin_process::init())
+        // fs: on Android the file picker returns content:// URIs, read/written through this plugin
+        .plugin(tauri_plugin_fs::init())
         .manage(LaunchFiles(Mutex::new(pdf_args(std::env::args()))))
         .invoke_handler(tauri::generate_handler![
             read_pdf,

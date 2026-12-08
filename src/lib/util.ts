@@ -49,6 +49,17 @@ export function truncateMiddle(s: string, max = 24): string {
 }
 
 export function baseName(path: string): string {
+  if (/^content:\/\//i.test(path)) {
+    // e.g. content://…/document/primary%3ADownload%2Freport.pdf → report.pdf
+    let last = path.split('/').pop() || '';
+    try {
+      last = decodeURIComponent(last);
+    } catch {
+      /* keep raw */
+    }
+    const name = last.split(/[\\/:]/).pop() || '';
+    return /\.pdf$/i.test(name) ? name : 'Document.pdf';
+  }
   return path.split(/[\\/]/).pop() || path;
 }
 

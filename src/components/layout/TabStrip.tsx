@@ -10,7 +10,7 @@ export function TabStrip() {
     <div className="tabstrip" role="tablist" aria-label="Open documents">
       <div className="brand">
         <img src="/icon.svg" width={18} height={18} alt="" />
-        Tatbikati Reader
+        <span>Tatbikati Reader</span>
       </div>
       {docs.map((d) => {
         const dirty = isDirty(d);

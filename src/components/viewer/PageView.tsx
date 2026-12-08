@@ -654,7 +654,8 @@ export const PageView = memo(function PageView({ doc, pageRef, index, scale, act
       ref={el}
       className="page"
       data-page-index={index}
-      style={{ width: vp.width, height: vp.height, cursor }}
+      // touch: let a finger scroll the page in Select mode, but draw/place with every other tool
+      style={{ width: vp.width, height: vp.height, cursor, touchAction: tool === 'select' ? undefined : 'none' }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerLeave={() => setGhost(null)}

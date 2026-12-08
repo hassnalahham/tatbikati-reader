@@ -13,3 +13,4 @@ tests/e2e/out-screens
 *.key.pub
 docs
 CLAUDE.md
+tests/e2e/out-mobile

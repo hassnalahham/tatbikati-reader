@@ -4,6 +4,10 @@
 import { baseName } from './util';
 
 export const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+/** Android/iOS app build: no updater, no default-app settings, files are content:// URIs. */
+export const isMobile = isTauri && /Android|iPhone|iPad/i.test(navigator.userAgent);
+/** Android Storage Access Framework URI (from the system file picker). */
+export const isContentUri = (p: string) => /^content:\/\//i.test(p);
 
 export interface OpenedFile {
   path: string | null;
@@ -16,6 +20,10 @@ async function tauriCore() {
 }
 
 export async function readPath(path: string): Promise<Uint8Array> {
+  if (isContentUri(path)) {
+    const { readFile } = await import('@tauri-apps/plugin-fs');
+    return readFile(path);
+  }
   const { invoke } = await tauriCore();
   const buf = await invoke<ArrayBuffer>('read_pdf', { path });
   return new Uint8Array(buf);
@@ -68,11 +76,13 @@ export async function saveDialog(defaultName: string): Promise<string | null> {
   const { save } = await import('@tauri-apps/plugin-dialog');
   const p = await save({ defaultPath: defaultName, filters: [{ name: 'PDF', extensions: ['pdf'] }] });
   if (!p) return null;
+  if (isContentUri(p)) return p; // Android: the picker already created the document
   return /\.pdf$/i.test(p) ? p : `${p}.pdf`;
 }
 
 export async function pickFolder(): Promise<string | null> {
   if (!isTauri) return 'download:';
+  if (isMobile) throw new Error('Choosing a folder isn’t supported on Android — extract the pages into one PDF instead.');
   const { open } = await import('@tauri-apps/plugin-dialog');
   const res = await open({ directory: true, multiple: false });
   return typeof res === 'string' ? res : null;
@@ -96,19 +106,25 @@ export async function writePdf(path: string, bytes: Uint8Array, backup = false):
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
     return;
   }
+  if (isContentUri(path)) {
+    // Android: no tmp+rename or .bak for picker URIs — the provider writes in place
+    const { writeFile } = await import('@tauri-apps/plugin-fs');
+    await writeFile(path, bytes);
+    return;
+  }
   const { invoke } = await tauriCore();
   await invoke('write_pdf', bytes, { headers: { 'x-path': encodeURIComponent(path), 'x-backup': backup ? '1' : '0' } });
 }
 
 export async function getLaunchFiles(): Promise<string[]> {
-  if (!isTauri) return [];
+  if (!isTauri || isMobile) return [];
   const { invoke } = await tauriCore();
   return invoke<string[]>('get_launch_files');
 }
 
 /** Is Tatbikati Reader the user's default app for .pdf? (null outside the desktop app) */
 export async function isDefaultPdfApp(): Promise<boolean | null> {
-  if (!isTauri) return null;
+  if (!isTauri || isMobile) return null;
   const { invoke } = await tauriCore();
   return invoke<boolean>('is_default_pdf_app').catch(() => null);
 }

@@ -1,7 +1,7 @@
 // Auto-update via tauri-plugin-updater + GitHub Releases (latest.json, signature-verified).
 import { create } from 'zustand';
 import type { Update } from '@tauri-apps/plugin-updater';
-import { isTauri } from './files';
+import { isMobile, isTauri } from './files';
 import { useUi } from '../store/uiStore';
 import { closeAll } from './actions';
 
@@ -13,7 +13,7 @@ const setPhase = (phase: UpdatePhase) => useUpdatePhase.setState({ phase });
 
 /** Returns the available update, or null (also null outside the desktop app). */
 export async function checkForUpdate(): Promise<Update | null> {
-  if (!isTauri) return null;
+  if (!isTauri || isMobile) return null; // no auto-update on Android (updates come as a new APK)
   const { check } = await import('@tauri-apps/plugin-updater');
   return check({ timeout: 15_000 });
 }

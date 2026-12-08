@@ -11,7 +11,7 @@ import { formatDate } from '../../lib/util';
 import { DefaultAppSetting } from '../common/DefaultApp';
 import { UpdateDialog } from './UpdateDialog';
 import { checkManually } from '../../lib/updater';
-import { isTauri } from '../../lib/files';
+import { isMobile, isTauri } from '../../lib/files';
 
 export function DialogHost() {
   const d = useUi((s) => s.dialog);
@@ -261,10 +261,12 @@ function SettingsDialog({ initialTab }: { initialTab?: 'general' | 'saving' | 's
             <span style={{ width: 110 }}>Default zoom</span>
             <Segmented label="Default zoom" value={s.defaultZoom} onChange={(v) => update({ defaultZoom: v })} options={[{ value: 'fit-width', label: 'Fit width' }, { value: 'fit-page', label: 'Fit page' }, { value: '100', label: '100%' }]} />
           </div>
-          <div style={{ margin: '4px 0 12px', paddingBottom: 12, borderBottom: '1px solid var(--border)' }}>
-            <div style={{ fontWeight: 600, marginBottom: 4 }}>Default PDF app</div>
-            <DefaultAppSetting />
-          </div>
+          {!isMobile && (
+            <div style={{ margin: '4px 0 12px', paddingBottom: 12, borderBottom: '1px solid var(--border)' }}>
+              <div style={{ fontWeight: 600, marginBottom: 4 }}>Default PDF app</div>
+              <DefaultAppSetting />
+            </div>
+          )}
           {check('Remember last page & zoom per file', s.rememberView, (v) => update({ rememberView: v }))}
           {check('Stay in tool after placing an object', s.stayInTool, (v) => update({ stayInTool: v }))}
         </div>
@@ -311,7 +313,7 @@ function SettingsDialog({ initialTab }: { initialTab?: 'general' | 'saving' | 's
             <strong>Tatbikati Reader</strong> {__APP_VERSION__}
           </p>
           <p>A lightweight PDF editor. Open, annotate, sign, fill and organise PDFs.</p>
-          {isTauri && <CheckUpdatesButton />}
+          {isTauri && !isMobile && <CheckUpdatesButton />}
           <p style={{ fontSize: 12 }}>
             Built with Tauri, React, PDF.js (Apache-2.0), pdf-lib (MIT), fontkit (MIT), perfect-freehand (MIT), lucide (ISC). Fonts: Noto Sans/Serif/Mono, Great Vibes, Allura, Sacramento, Dancing Script (SIL Open Font License 1.1).
           </p>

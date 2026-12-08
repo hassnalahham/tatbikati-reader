@@ -18,6 +18,8 @@ export function useAppIntegration() {
       const settings = await kvGet<Partial<Settings>>('settings', {});
       const recent = await kvGet<RecentFile[]>('recent', []);
       useUi.getState().set({ settings: { ...DEFAULT_SETTINGS, ...settings }, recent });
+      // phones: the page needs the whole width — thumbnails open on demand as an overlay
+      if (window.matchMedia('(max-width: 760px)').matches) useUi.getState().set({ sidebarOpen: false });
       if (isTauri) setTimeout(() => void import('../lib/updater').then((m) => m.checkOnStartup()), 3000);
       const launch = await getLaunchFiles().catch(() => []);
       if (launch.length) await openPaths(launch);
